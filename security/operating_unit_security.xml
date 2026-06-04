@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Categoría y grupo de acceso -->
+    <record id="module_category_operating_unit" model="ir.module.category">
+        <field name="name">Unidades Operativas</field>
+        <field name="sequence">90</field>
+    </record>
+
+    <record id="group_operating_unit_all" model="res.groups">
+        <field name="name">Ve todas las Unidades Operativas</field>
+        <field name="category_id" ref="module_category_operating_unit"/>
+        <field name="comment">Saltea el filtro duro de almacén y POS: el usuario ve los de
+            todas las sucursales, no solo los de sus UOs asignadas.</field>
+    </record>
+
+    <!-- ============================================================= -->
+    <!-- Filtro DURO: almacén                                          -->
+    <!-- ============================================================= -->
+    <record id="warehouse_ou_rule_own" model="ir.rule">
+        <field name="name">Almacén: solo UOs del usuario</field>
+        <field name="model_id" ref="stock.model_stock_warehouse"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">['|', ('operating_unit_id', '=', False), ('operating_unit_id', 'in', user.operating_unit_ids.ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="warehouse_ou_rule_all" model="ir.rule">
+        <field name="name">Almacén: ve todas las UOs</field>
+        <field name="model_id" ref="stock.model_stock_warehouse"/>
+        <field name="groups" eval="[(4, ref('group_operating_unit_all'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- ============================================================= -->
+    <!-- Filtro DURO: punto de venta (POS)                             -->
+    <!-- ============================================================= -->
+    <record id="pos_config_ou_rule_own" model="ir.rule">
+        <field name="name">POS: solo UOs del usuario</field>
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">['|', ('operating_unit_id', '=', False), ('operating_unit_id', 'in', user.operating_unit_ids.ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="pos_config_ou_rule_all" model="ir.rule">
+        <field name="name">POS: ve todas las UOs</field>
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="groups" eval="[(4, ref('group_operating_unit_all'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Contabilidad / ventas / analítica: SIN record rule restrictiva.       -->
+    <!-- La UO es dimensión libre; la central ve todo consolidado.             -->
+
+</odoo>

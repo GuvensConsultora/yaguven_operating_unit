@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_users_form_operating_unit" model="ir.ui.view">
+        <field name="name">res.users.form.operating.unit</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="operating_units" string="Unidades Operativas">
+                    <group>
+                        <field name="operating_unit_ids" widget="many2many_tags"/>
+                        <field name="default_operating_unit_id"
+                               domain="[('id', 'in', operating_unit_ids)]"/>
+                    </group>
+                    <p class="text-muted">
+                        Las sucursales asignadas acotan lo que el usuario ve en almacenes
+                        y POS (filtro duro). La UO por defecto se precarga en los
+                        documentos cuando no la determina el diario / almacén / POS.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
