@@ -47,7 +47,7 @@
                 <field name="code"/>
                 <field name="name"/>
                 <filter name="inactive" string="Archivadas" domain="[('active', '=', False)]"/>
-                <group expand="0" string="Agrupar por">
+                <group name="group_by">
                     <filter name="group_company" string="Compañía"
                             context="{'group_by': 'company_id'}"
                             groups="base.group_multi_company"/>
