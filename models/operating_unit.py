@@ -28,13 +28,10 @@ class OperatingUnit(models.Model):
         default=True,
     )
 
-    _sql_constraints = [
-        (
-            "code_company_uniq",
-            "unique (code, company_id)",
-            "El código de la Unidad Operativa debe ser único por compañía.",
-        ),
-    ]
+    _code_company_uniq = models.Constraint(
+        "unique (code, company_id)",
+        "El código de la Unidad Operativa debe ser único por compañía.",
+    )
 
     @api.depends("code", "name")
     def _compute_display_name(self):

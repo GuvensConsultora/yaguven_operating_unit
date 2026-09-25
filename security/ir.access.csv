@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_operating_unit_user,operating.unit user,operating.unit,base.group_user,r,
+access_operating_unit_manager,operating.unit manager,operating.unit,base.group_system,crud,
+warehouse_ou_restriction,Almacén: solo UOs del usuario,stock.warehouse,,crud,"[] if user.has_group('yaguven_operating_unit.group_operating_unit_all') else ['|', ('operating_unit_id', '=', False), ('operating_unit_id', 'in', user.operating_unit_ids.ids)]"
+pos_config_ou_restriction,POS: solo UOs del usuario,pos.config,,crud,"[] if user.has_group('yaguven_operating_unit.group_operating_unit_all') else ['|', ('operating_unit_id', '=', False), ('operating_unit_id', 'in', user.operating_unit_ids.ids)]"
