@@ -10,13 +10,12 @@ selector de compañía, sin inter-company.
 - La UO se AUTOCOMPLETA desde el diario / almacén / POS (no se tipea). El diario es el
   portador natural (mismo CUIT + distinto punto de venta por sucursal).
 - Filtro DURO (record rules) en almacén y POS: el usuario solo ve los de sus UOs.
-- Traslados (sólo lectura): el usuario ve los de los almacenes de sus UOs.
 - Dimensión LIBRE en contabilidad / ventas / analítica: la central ve todo consolidado.
 - No fuerza cuadre por UO (informativa/analítica).
 
 Ver knowledge/odoo_unidades_operativas.md para el fundamento del diseño.
 """,
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.1.1",
     "category": "Productivity",
     "author": "Yagüven C.G.",
     "license": "LGPL-3",
