@@ -15,7 +15,7 @@ selector de compañía, sin inter-company.
 
 Ver knowledge/odoo_unidades_operativas.md para el fundamento del diseño.
 """,
-    "version": "20.0.1.3.0",
+    "version": "20.0.1.4.0",
     "category": "Productivity",
     "author": "Yagüven C.G.",
     "license": "LGPL-3",
