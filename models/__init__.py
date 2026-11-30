@@ -6,3 +6,4 @@ from . import pos_config
 from . import account_move
 from . import sale_order
 from . import account_analytic_line
+from . import account_invoice_report
