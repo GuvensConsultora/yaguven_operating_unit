@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mismas columnas que la lista de apuntes que Anael usaba en Odoo 17 (captura DISAL). -->
+    <record id="view_move_line_list_cuenta_corriente" model="ir.ui.view">
+        <field name="name">account.move.line.list.cuenta.corriente</field>
+        <field name="model">account.move.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Cuenta corriente" create="0" default_order="date, move_name, id">
+                <field name="date"/>
+                <field name="move_id" widget="open_move_widget"/>
+                <field name="account_id"/>
+                <field name="yg_operating_unit_id" optional="show"/>
+                <field name="partner_id"/>
+                <field name="name"/>
+                <field name="amount_currency" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_currency_id" column_invisible="True"/>
+                <field name="debit" sum="Total"/>
+                <field name="credit" sum="Total"/>
+                <field name="balance" sum="Saldo"/>
+                <field name="matching_number" widget="matching_link_widget"/>
+                <field name="amount_residual" sum="Pendiente" optional="show"/>
+                <field name="company_id" column_invisible="True"/>
+                <field name="parent_state" column_invisible="True"/>
+                <field name="account_type" column_invisible="True"/>
+                <field name="statement_line_id" column_invisible="True"/>
+                <field name="move_type" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_partner_form_cuenta_corriente" model="ir.ui.view">
+        <field name="name">res.partner.form.cuenta.corriente</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_yg_cuenta_corriente" type="object" class="oe_stat_button"
+                        icon="fa-list-alt" groups="account.group_account_invoice">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Cuenta corriente</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
