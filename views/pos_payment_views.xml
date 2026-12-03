@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Listado de cobros de caja de todas las sucursales: la Sucursal como columna y para agrupar
+         (control de cupones de tarjeta desde Central). -->
+    <record id="view_pos_payment_tree_ou" model="ir.ui.view">
+        <field name="name">pos.payment.list.ou</field>
+        <field name="model">pos.payment</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_payment_tree"/>
+        <field name="arch" type="xml">
+            <field name="payment_date" position="after">
+                <field name="yg_operating_unit_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_pos_payment_search_ou" model="ir.ui.view">
+        <field name="name">pos.payment.search.ou</field>
+        <field name="model">pos.payment</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_payment_search"/>
+        <field name="arch" type="xml">
+            <field name="pos_order_id" position="after">
+                <field name="yg_operating_unit_id"/>
+                <filter name="group_by_yg_operating_unit" string="Sucursal"
+                        context="{'group_by': 'yg_operating_unit_id'}"/>
+            </field>
+        </field>
+    </record>
+</odoo>
