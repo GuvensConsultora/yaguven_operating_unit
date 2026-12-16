@@ -15,7 +15,7 @@ selector de compañía, sin inter-company.
 
 Ver knowledge/odoo_unidades_operativas.md para el fundamento del diseño.
 """,
-    "version": "20.0.1.5.0",
+    "version": "20.0.1.6.0",
     "category": "Productivity",
     "author": "Yagüven C.G.",
     "license": "LGPL-3",
@@ -24,6 +24,7 @@ Ver knowledge/odoo_unidades_operativas.md para el fundamento del diseño.
         "stock",
         "point_of_sale",
         "account",
+        "account_accountant",
         "sale",
         "sale_stock",
         "analytic",

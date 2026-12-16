@@ -7,8 +7,14 @@
         <field name="priority">90</field>
         <field name="arch" type="xml">
             <list string="Cuenta corriente" create="0" default_order="date, move_name, id">
+                <!-- Botón nativo: si queda un resto abre el asistente para ajustarlo (lup-120). -->
+                <header>
+                    <button name="action_reconcile" type="object" string="Conciliar" groups="account.group_account_user"/>
+                </header>
                 <field name="date"/>
-                <field name="move_id" widget="open_move_widget"/>
+                <!-- open_move_widget va sobre move_name (char), como en la lista nativa; sobre move_id mostraba [object Object]. -->
+                <field name="move_name" string="Asiento contable" widget="open_move_widget"/>
+                <field name="move_id" column_invisible="True"/>
                 <field name="account_id"/>
                 <field name="yg_operating_unit_id" optional="show"/>
                 <field name="partner_id"/>
